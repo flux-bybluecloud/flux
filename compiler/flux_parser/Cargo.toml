@@ -1,0 +1,11 @@
+[package]
+name = "flux_parser"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+flux_lexer = { path = "../flux_lexer" }
+flux_ast = { path = "../flux_ast" }
+smol_str = "0.2"

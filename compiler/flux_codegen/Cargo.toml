@@ -1,0 +1,16 @@
+[package]
+name = "flux_codegen"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+flux_lexer = { path = "../flux_lexer" }
+flux_ast = { path = "../flux_ast" }
+flux_sema = { path = "../flux_sema" }
+flux_types = { path = "../flux_types" }
+smol_str = "0.2"
+
+[dev-dependencies]
+flux_parser = { path = "../flux_parser" }

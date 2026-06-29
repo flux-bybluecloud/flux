@@ -1,0 +1,11 @@
+[package]
+name = "flux_interpreter"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+flux_ast = { version = "0.1.0", path = "../flux_ast" }
+flux_sema = { version = "0.1.0", path = "../flux_sema" }

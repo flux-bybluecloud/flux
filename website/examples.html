@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples — Flux</title>
+    <link rel="icon" href="assets/fluxlogo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- NAV -->
+<nav>
+    <div class="container">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/fluxlogo.png" alt="Flux">
+            Flux
+        </a>
+        <ul class="nav-links">
+            <li><a href="examples.html" class="active">Examples</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="https://github.com/flux-bybluecloud/flux">GitHub</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="examples" style="padding-top: 120px;">
+    <div class="container">
+        <div class="section-label">Code</div>
+        <h2 class="section-title">What Flux looks like</h2>
+        <p class="section-desc">No semicolons. No imports. No boilerplate. You write what you mean and it runs.</p>
+
+        <div class="examples-grid">
+            <div class="example-card">
+                <div class="example-label">Hello World</div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        hello.flux
+                    </div>
+                    <div class="code-body"><pre><span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="fn">print</span>(<span class="str">"Hello, World!"</span>)
+}</pre></div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-label">Structs</div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        point.flux
+                    </div>
+                    <div class="code-body"><pre><span class="kw">struct</span> <span class="type">Point</span> {
+    x: <span class="type">Int</span>
+    y: <span class="type">Int</span>
+}
+
+<span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="kw">let</span> pt <span class="op">=</span> <span class="type">Point</span> { x: <span class="num">10</span>, y: <span class="num">20</span> }
+    <span class="fn">print</span>(pt.x <span class="op">+</span> pt.y)  <span class="cmt">// 30</span>
+}</pre></div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-label">Functions</div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        math.flux
+                    </div>
+                    <div class="code-body"><pre><span class="kw">fn</span> <span class="fn">factorial</span>(n: <span class="type">Int</span>) <span class="op">-></span> <span class="type">Int</span> {
+    <span class="kw">if</span> (n <span class="op"><=</span> <span class="num">1</span>) {
+        <span class="kw">return</span> <span class="num">1</span>
+    }
+    <span class="kw">return</span> n <span class="op">*</span> <span class="fn">factorial</span>(n <span class="op">-</span> <span class="num">1</span>)
+}
+
+<span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="fn">print</span>(<span class="fn">factorial</span>(<span class="num">10</span>))
+}</pre></div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-label">System Monitor</div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        sysmon.flux
+                    </div>
+                    <div class="code-body"><pre><span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="fn">print</span>(<span class="str">"Host: "</span> <span class="op">+</span> <span class="fn">sys_hostname</span>())
+    <span class="fn">print</span>(<span class="str">"CPU:  "</span> <span class="op">+</span> <span class="fn">sys_cpu_model</span>())
+
+    <span class="kw">let</span> used <span class="op">=</span> <span class="fn">sys_mem_used</span>() <span class="op">/</span> <span class="num">1024</span>
+    <span class="kw">let</span> total <span class="op">=</span> <span class="fn">sys_mem_total</span>() <span class="op">/</span> <span class="num">1024</span>
+    <span class="fn">print</span>(<span class="str">"RAM:  "</span> <span class="op">+</span> <span class="fn">str</span>(used) <span class="op">+</span> <span class="str">"/"</span> <span class="op">+</span> <span class="fn">str</span>(total) <span class="op">+</span> <span class="str">" MB"</span>)
+}</pre></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="demo">
+    <div class="container">
+        <div class="section-label">Demo</div>
+        <h2 class="section-title">See it run</h2>
+        <p class="section-desc">This is actual output from the Flux system monitor running on a Debian machine.</p>
+
+        <div class="terminal">
+            <div class="terminal-header">Terminal — flux sysmon.flux</div>
+            <div class="terminal-body"><span class="prompt">$ flux sysmon.flux</span>
+
+╔══════════════════════════════════════════╗
+║       ⚡ Flux System Monitor ⚡          ║
+╚══════════════════════════════════════════╝
+
+🐧  System
+  Hostname:    debian
+  Kernel:      Linux version 6.12.90+deb13.1-amd64
+  Uptime:      47h 53m
+  Processes:   441
+
+🖥  CPU
+  Model:       13th Gen Intel(R) Core(TM) i7-1355U
+  Cores:       12
+  Load Avg:    0.92
+
+💾  Memory
+  Total:       15710 MB
+  Used:        7918 MB
+  Available:   7792 MB
+  Usage:       50%
+  Swap:        0 / 0 MB
+
+💿  Disk (/)
+  Total:       194817 MB
+  Used:        111407 MB
+  Free:        83410 MB
+  Usage:       57%
+
+Powered by Flux ⚡</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-text">
+                Flux Programming Language · MIT License · 2026<br>
+                Made by <a href="https://bluecloudai.online" target="_blank">BlueCloud Technologies</a>
+                <img src="assets/bluecloud_logo.png" alt="BlueCloud Technologies" style="vertical-align: middle; margin-left: 8px;">
+            </div>
+            <ul class="footer-links">
+                <li><a href="https://github.com/flux-bybluecloud/flux">GitHub</a></li>
+                <li><a href="docs.html">Documentation</a></li>
+                <li><a href="about.html">About BlueCloud</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

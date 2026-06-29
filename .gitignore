@@ -1,0 +1,4 @@
+/target/
+/my_project/target/
+*.ll
+*.bin

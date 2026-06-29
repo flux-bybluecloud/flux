@@ -1,0 +1,24 @@
+[workspace]
+members = [
+    "compiler/flux_lexer",
+    "compiler/flux_ast",
+    "compiler/flux_parser",
+    "compiler/flux_sema",
+    "compiler/flux_types",
+    "compiler/flux_codegen",
+    "compiler/flux_cli",
+    "compiler/flux_interpreter",
+    "tools/flux_lsp",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Flux Language Team"]
+license = "MIT"
+repository = "https://github.com/flux-bybluecloud/flux"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
